@@ -1,0 +1,37 @@
+INFO:     Started server process [27404]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8082 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57414 - "GET /api/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:57417 - "POST /api/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57419 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57421 - "GET /api/tickets/72 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57422 - "POST /api/tickets HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57423 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57424 - "GET /api/tickets/285 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57425 - "POST /api/tickets/356/comments HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:57426 - "GET /api/tickets?status=new&category_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57427 - "GET /api/tickets/498 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57428 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57429 - "GET /api/tickets/640 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57430 - "GET /api/categories HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57431 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57436 - "GET /api/tickets/853 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57437 - "PATCH /api/tickets/42/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57438 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57439 - "GET /api/tickets/1066 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57444 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57451 - "GET /api/tickets?status=new&category_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57454 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57455 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57456 - "GET /api/tickets/1421 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57457 - "POST /api/tickets HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57458 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57459 - "GET /api/tickets/1634 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57460 - "POST /api/tickets/1705/comments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57465 - "GET /api/tickets?status=new&category_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "GET /api/tickets/1847 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57467 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57469 - "GET /api/tickets/1989 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57476 - "POST /api/tickets HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57479 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK

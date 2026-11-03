@@ -1,0 +1,36 @@
+
+
+  █ THRESHOLDS 
+
+    operation_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+    operation_ms
+    ✓ 'p(95)<500' p(95)=117.05ms
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    operation_errors...............: 0.00%  0 out of 61
+    operation_ms...................: med=33.74ms p(95)=117.05ms max=1.29s
+    operations.....................: 61     2.005561/s
+
+    HTTP
+    http_req_duration..............: med=33.9ms  p(95)=309.93ms max=1.29s
+      { expected_response:true }...: med=33.9ms  p(95)=309.93ms max=1.29s
+    http_req_failed................: 0.00%  0 out of 62
+    http_reqs......................: 62     2.038439/s
+
+    EXECUTION
+    iteration_duration.............: med=35.38ms p(95)=118.91ms max=1.29s
+    iterations.....................: 61     2.005561/s
+    vus............................: 0      min=0       max=2 
+    vus_max........................: 32     min=32      max=32
+
+    NETWORK
+    data_received..................: 255 kB 8.4 kB/s
+    data_sent......................: 13 kB  431 B/s
+
+
+

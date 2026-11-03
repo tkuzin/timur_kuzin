@@ -1,0 +1,37 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4       2.062352/s
+    checks_succeeded...: 100.00% 4 out of 4
+    checks_failed......: 0.00%   0 out of 4
+
+    ✓ operator signed in
+    ✓ ticket 2 is closed and has three comments
+    ✓ 50000 tickets across ten categories
+    ✓ closed ticket rejects comment for the expected reason
+
+    HTTP
+    http_req_duration..............: avg=483.64ms min=11.93ms med=285.23ms max=1.35s p(90)=1.08s p(95)=1.21s
+      { expected_response:true }...: avg=483.64ms min=11.93ms med=285.23ms max=1.35s p(90)=1.08s p(95)=1.21s
+    http_req_failed................: 0.00%  0 out of 4
+    http_reqs......................: 4      2.062352/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.93s    min=1.93s   med=1.93s    max=1.93s p(90)=1.93s p(95)=1.93s
+    iterations.....................: 1      0.515588/s
+    vus............................: 1      min=1      max=1
+    vus_max........................: 1      min=1      max=1
+
+    NETWORK
+    data_received..................: 3.8 kB 1.9 kB/s
+    data_sent......................: 734 B  378 B/s
+
+
+
