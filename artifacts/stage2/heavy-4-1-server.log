@@ -1,0 +1,35 @@
+INFO:     Started server process [25132]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8082 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54301 - "GET /api/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54302 - "POST /api/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54305 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54306 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54308 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54305 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54306 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54308 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54305 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54306 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54308 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54305 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54306 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54308 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54305 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54306 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54308 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54305 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54306 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54308 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54305 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54306 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54308 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "GET /api/summary HTTP/1.1" 200 OK

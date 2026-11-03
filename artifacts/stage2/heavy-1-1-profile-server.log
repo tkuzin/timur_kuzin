@@ -1,0 +1,33 @@
+INFO:     Started server process [13476]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8082 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54351 - "GET /api/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:54356 - "POST /api/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54358 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54360 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54367 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54358 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54360 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54367 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54358 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54360 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54367 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54358 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54360 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54367 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54358 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54360 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54367 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54358 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54360 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54367 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54358 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54360 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /api/summary HTTP/1.1" 200 OK

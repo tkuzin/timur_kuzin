@@ -1,0 +1,35 @@
+SELECT count(*) FROM timur_kuzin.tickets WHERE status='new' AND category_id=1
+Aggregate  (cost=3386.10..3386.11 rows=1 width=8) (actual time=22.856..22.857 rows=1.00 loops=1)
+  Buffers: shared hit=2632
+  ->  Seq Scan on tickets  (cost=0.00..3382.00 rows=1640 width=0) (actual time=0.043..22.666 rows=1666.00 loops=1)
+        Filter: (((status)::text = 'new'::text) AND (category_id = 1))
+        Rows Removed by Filter: 48334
+        Buffers: shared hit=2632
+Planning:
+  Buffers: shared hit=46
+Planning Time: 2.614 ms
+Execution Time: 22.905 ms
+
+SELECT * FROM timur_kuzin.tickets ORDER BY created_at DESC,id DESC LIMIT 20
+Limit  (cost=4462.48..4462.53 rows=20 width=379) (actual time=22.858..22.865 rows=20.00 loops=1)
+  Buffers: shared hit=2638
+  ->  Sort  (cost=4462.48..4587.48 rows=50000 width=379) (actual time=22.854..22.857 rows=20.00 loops=1)
+        Sort Key: created_at DESC, id DESC
+        Sort Method: top-N heapsort  Memory: 45kB
+        Buffers: shared hit=2638
+        ->  Seq Scan on tickets  (cost=0.00..3132.00 rows=50000 width=379) (actual time=0.016..7.710 rows=50000.00 loops=1)
+              Buffers: shared hit=2632
+Planning:
+  Buffers: shared hit=34
+Planning Time: 0.214 ms
+Execution Time: 22.897 ms
+
+SELECT * FROM timur_kuzin.comments WHERE ticket_id=1
+Seq Scan on comments  (cost=0.00..4919.00 rows=3 width=133) (actual time=0.026..33.269 rows=3.00 loops=1)
+  Filter: (ticket_id = 1)
+  Rows Removed by Filter: 149997
+  Buffers: shared hit=3044
+Planning:
+  Buffers: shared hit=31
+Planning Time: 2.702 ms
+Execution Time: 33.292 ms

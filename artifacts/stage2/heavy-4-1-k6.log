@@ -1,0 +1,39 @@
+time="2026-11-04T01:11:13+03:00" level=warning msg="Insufficient VUs, reached 4 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=load
+
+
+  █ THRESHOLDS 
+
+    operation_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+    operation_ms
+    ✗ 'p(95)<500' p(95)=5.55s
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    operation_errors...............: 0.00%  0 out of 29
+    operation_ms...................: med=4.14s p(95)=5.55s max=5.77s
+    operations.....................: 29     0.883678/s
+
+    HTTP
+    http_req_duration..............: med=4.13s p(95)=5.54s max=5.77s
+      { expected_response:true }...: med=4.13s p(95)=5.54s max=5.77s
+    http_req_failed................: 0.00%  0 out of 30
+    http_reqs......................: 30     0.914149/s
+
+    EXECUTION
+    dropped_iterations.............: 91     2.772919/s
+    iteration_duration.............: med=4.14s p(95)=5.55s max=5.77s
+    iterations.....................: 29     0.883678/s
+    vus............................: 1      min=1       max=4
+    vus_max........................: 4      min=4       max=4
+
+    NETWORK
+    data_received..................: 47 kB  1.4 kB/s
+    data_sent......................: 5.6 kB 170 B/s
+
+
+
+time="2026-11-04T01:11:45+03:00" level=error msg="thresholds on metrics 'operation_ms' have been crossed"
