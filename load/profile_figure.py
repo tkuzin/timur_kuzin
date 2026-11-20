@@ -8,8 +8,8 @@ import sys
 
 out=Path(sys.argv[1]) if len(sys.argv)>1 else Path('artifacts/stage2')
 def in_summary(frame):
-    path=frame.replace('\\','/')
-    return frame.startswith('summary (') and '/app/main.py:' in '/'+path
+    function, _, location = frame.partition(' (')
+    return function == 'summary' and '/app/main.py:' in '/' + location.replace('\\', '/')
 stacks=[(a.split(';'),int(n)) for a,n in (l.rsplit(' ',1) for l in (out/'profile.txt').read_text().splitlines())]
 total=sum(n for _,n in stacks); prefix=Counter(); own=Counter();incl=Counter()
 for frames,n in stacks:
@@ -17,6 +17,8 @@ for frames,n in stacks:
  if any(in_summary(f) for f in frames):
   own[frames[-1]]+=n
   for f in set(frames):incl[f]+=n
+if not own:
+ raise ValueError(f"No samples from app/main.py:summary in {out/'profile.txt'}")
 with (out/'functions.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f);w.writerow(['frame','self','inclusive','all_samples'])
  for frame,count in own.most_common():w.writerow([frame,count,incl[frame],total])

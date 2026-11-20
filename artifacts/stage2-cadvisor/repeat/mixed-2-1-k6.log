@@ -1,0 +1,23 @@
+ Container timur-kuzin-dz2-k6-run-313a8eabff25 Creating 
+ Container timur-kuzin-dz2-k6-run-313a8eabff25 Created 
+
+     data_received..................: 255 kB 8.4 kB/s
+     data_sent......................: 13 kB  442 B/s
+     http_req_blocked...............: med=746.11µs p(95)=1.26ms   max=2.46ms  
+     http_req_connecting............: med=522.53µs p(95)=797.78µs max=1.21ms  
+     http_req_duration..............: med=38.84ms  p(95)=192.13ms max=2.16s   
+       { expected_response:true }...: med=38.84ms  p(95)=192.13ms max=2.16s   
+     http_req_failed................: 0.00%  0 out of 62
+     http_req_receiving.............: med=584.32µs p(95)=1.93ms   max=68.94ms 
+     http_req_sending...............: med=170.88µs p(95)=330.77µs max=369.18µs
+     http_req_tls_handshaking.......: med=0s       p(95)=0s       max=0s      
+     http_req_waiting...............: med=38.18ms  p(95)=191.31ms max=2.16s   
+     http_reqs......................: 62     2.050593/s
+     iteration_duration.............: med=39.66ms  p(95)=194.96ms max=2.16s   
+     iterations.....................: 61     2.017519/s
+   ✓ operation_errors...............: 0.00%  0 out of 61
+   ✓ operation_ms...................: med=38.56ms  p(95)=192.68ms max=2.16s   
+     operations.....................: 61     2.017519/s
+     vus............................: 0      min=0       max=2 
+     vus_max........................: 32     min=32      max=32
+

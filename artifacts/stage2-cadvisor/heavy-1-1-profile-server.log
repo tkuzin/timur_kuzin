@@ -1,0 +1,27 @@
+api-1  | INFO:     Started server process [1]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8082 (Press CTRL+C to quit)
+api-1  | INFO:     127.0.0.1:35000 - "GET /api/me HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     172.20.0.5:45022 - "POST /api/login HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45034 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45050 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45052 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45064 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45034 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45052 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45064 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45050 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45034 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45052 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45064 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45050 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45034 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45052 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45064 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45050 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45034 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45064 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45052 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45050 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.5:45034 - "GET /api/summary HTTP/1.1" 200 OK

@@ -1,0 +1,23 @@
+ Container timur-kuzin-dz2-k6-run-fe09bb109e84 Creating 
+ Container timur-kuzin-dz2-k6-run-fe09bb109e84 Created 
+
+     data_received..................: 133 kB 4.4 kB/s
+     data_sent......................: 6.9 kB 228 B/s
+     http_req_blocked...............: med=730.94µs p(95)=1.18ms   max=3.06ms  
+     http_req_connecting............: med=510.75µs p(95)=816.28µs max=898.91µs
+     http_req_duration..............: med=45.95ms  p(95)=218.24ms max=2.04s   
+       { expected_response:true }...: med=45.95ms  p(95)=218.24ms max=2.04s   
+     http_req_failed................: 0.00%  0 out of 32
+     http_req_receiving.............: med=686.92µs p(95)=1.73ms   max=2.93ms  
+     http_req_sending...............: med=155.61µs p(95)=293.22µs max=394.83µs
+     http_req_tls_handshaking.......: med=0s       p(95)=0s       max=0s      
+     http_req_waiting...............: med=45.04ms  p(95)=216.61ms max=2.03s   
+     http_reqs......................: 32     1.059384/s
+     iteration_duration.............: med=46.99ms  p(95)=183.91ms max=2.04s   
+     iterations.....................: 31     1.026278/s
+   ✓ operation_errors...............: 0.00%  0 out of 31
+   ✓ operation_ms...................: med=44.25ms  p(95)=182.21ms max=2.04s   
+     operations.....................: 31     1.026278/s
+     vus............................: 0      min=0       max=1 
+     vus_max........................: 32     min=32      max=32
+

@@ -1,0 +1,27 @@
+ Container timur-kuzin-dz2-k6-run-b1f3fdc83469 Creating 
+ Container timur-kuzin-dz2-k6-run-b1f3fdc83469 Created 
+time="2026-11-20T16:55:27Z" level=warning msg="Insufficient VUs, reached 4 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=load
+
+     data_received..................: 38 kB  1.1 kB/s
+     data_sent......................: 4.6 kB 133 B/s
+     dropped_iterations.............: 98     2.851453/s
+     http_req_blocked...............: med=11.12µs  p(95)=896.81µs max=3.49ms  
+     http_req_connecting............: med=0s       p(95)=661.63µs max=678.1µs 
+     http_req_duration..............: med=5.43s    p(95)=6.18s    max=6.31s   
+       { expected_response:true }...: med=5.43s    p(95)=6.18s    max=6.31s   
+     http_req_failed................: 0.00%  0 out of 24
+     http_req_receiving.............: med=941.54µs p(95)=10.52ms  max=16.94ms 
+     http_req_sending...............: med=89.72µs  p(95)=469µs    max=593.46µs
+     http_req_tls_handshaking.......: med=0s       p(95)=0s       max=0s      
+     http_req_waiting...............: med=5.43s    p(95)=6.18s    max=6.31s   
+     http_reqs......................: 24     0.698315/s
+     iteration_duration.............: med=5.44s    p(95)=6.19s    max=6.31s   
+     iterations.....................: 23     0.669218/s
+   ✓ operation_errors...............: 0.00%  0 out of 23
+   ✗ operation_ms...................: med=5.44s    p(95)=6.19s    max=6.31s   
+     operations.....................: 23     0.669218/s
+     vus............................: 1      min=1       max=4
+     vus_max........................: 4      min=4       max=4
+
+time="2026-11-20T16:56:00Z" level=error msg="thresholds on metrics 'operation_ms' have been crossed"
+

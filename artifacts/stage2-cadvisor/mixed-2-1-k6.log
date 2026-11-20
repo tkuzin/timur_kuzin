@@ -1,0 +1,23 @@
+ Container timur-kuzin-dz2-k6-run-79a5a0475ab0 Creating 
+ Container timur-kuzin-dz2-k6-run-79a5a0475ab0 Created 
+
+     data_received..................: 247 kB 8.2 kB/s
+     data_sent......................: 13 kB  435 B/s
+     http_req_blocked...............: med=852.38µs p(95)=1.35ms   max=2.83ms  
+     http_req_connecting............: med=632.36µs p(95)=977.17µs max=1.52ms  
+     http_req_duration..............: med=39.52ms  p(95)=183.29ms max=1.99s   
+       { expected_response:true }...: med=39.52ms  p(95)=183.29ms max=1.99s   
+     http_req_failed................: 0.00%  0 out of 61
+     http_req_receiving.............: med=585.56µs p(95)=1.17ms   max=6.68ms  
+     http_req_sending...............: med=184.33µs p(95)=322.73µs max=425.28µs
+     http_req_tls_handshaking.......: med=0s       p(95)=0s       max=0s      
+     http_req_waiting...............: med=38.9ms   p(95)=182.14ms max=1.99s   
+     http_reqs......................: 61     2.020582/s
+     iteration_duration.............: med=40.19ms  p(95)=153.76ms max=1.99s   
+     iterations.....................: 60     1.987458/s
+   ✓ operation_errors...............: 0.00%  0 out of 60
+   ✓ operation_ms...................: med=38.87ms  p(95)=151.61ms max=1.99s   
+     operations.....................: 60     1.987458/s
+     vus............................: 0      min=0       max=2 
+     vus_max........................: 32     min=32      max=32
+

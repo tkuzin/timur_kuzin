@@ -1,0 +1,200 @@
+[
+  {
+    "captured": 1795193088.9812129,
+    "db_cpu": 30.672834,
+    "db_stamp": 1795193088.34,
+    "api_cpu": 3.55933,
+    "api_stamp": 1795193087.822,
+    "db_memory": 186892288.0,
+    "api_memory": 73879552.0,
+    "connections": 0,
+    "active": 0
+  },
+  {
+    "captured": 1795193090.6421967,
+    "db_cpu": 30.932148,
+    "db_stamp": 1795193089.614,
+    "api_cpu": 3.564383,
+    "api_stamp": 1795193089.33,
+    "db_memory": 191737856.0,
+    "api_memory": 73879552.0,
+    "connections": 1,
+    "active": 0
+  },
+  {
+    "captured": 1795193092.3446417,
+    "db_cpu": 31.477844,
+    "db_stamp": 1795193091.594,
+    "api_cpu": 3.746091,
+    "api_stamp": 1795193091.865,
+    "db_memory": 193454080.0,
+    "api_memory": 75567104.0,
+    "connections": 1,
+    "active": 0
+  },
+  {
+    "captured": 1795193093.9928367,
+    "db_cpu": 31.998991,
+    "db_stamp": 1795193093.22,
+    "api_cpu": 3.793063,
+    "api_stamp": 1795193093.65,
+    "db_memory": 203120640.0,
+    "api_memory": 75423744.0,
+    "connections": 1,
+    "active": 0
+  },
+  {
+    "captured": 1795193095.5940974,
+    "db_cpu": 32.478506,
+    "db_stamp": 1795193094.786,
+    "api_cpu": 3.811947,
+    "api_stamp": 1795193095.149,
+    "db_memory": 201064448.0,
+    "api_memory": 75689984.0,
+    "connections": 1,
+    "active": 0
+  },
+  {
+    "captured": 1795193097.1657226,
+    "db_cpu": 33.08597,
+    "db_stamp": 1795193097.059,
+    "api_cpu": 3.852765,
+    "api_stamp": 1795193097.074,
+    "db_memory": 208388096.0,
+    "api_memory": 75694080.0,
+    "connections": 1,
+    "active": 0
+  },
+  {
+    "captured": 1795193098.7395933,
+    "db_cpu": 33.347367,
+    "db_stamp": 1795193098.48,
+    "api_cpu": 3.894169,
+    "api_stamp": 1795193098.722,
+    "db_memory": 201859072.0,
+    "api_memory": 75726848.0,
+    "connections": 1,
+    "active": 0
+  },
+  {
+    "captured": 1795193101.8983066,
+    "db_cpu": 34.091126,
+    "db_stamp": 1795193101.394,
+    "api_cpu": 3.912159,
+    "api_stamp": 1795193100.452,
+    "db_memory": 205692928.0,
+    "api_memory": 75505664.0,
+    "connections": 1,
+    "active": 0
+  },
+  {
+    "captured": 1795193103.6864443,
+    "db_cpu": 34.472151,
+    "db_stamp": 1795193102.614,
+    "api_cpu": 3.947048,
+    "api_stamp": 1795193102.402,
+    "db_memory": 205160448.0,
+    "api_memory": 75509760.0,
+    "connections": 1,
+    "active": 0
+  },
+  {
+    "captured": 1795193105.3028364,
+    "db_cpu": 34.985146,
+    "db_stamp": 1795193104.522,
+    "api_cpu": 3.990807,
+    "api_stamp": 1795193104.113,
+    "db_memory": 202252288.0,
+    "api_memory": 76312576.0,
+    "connections": 1,
+    "active": 0
+  },
+  {
+    "captured": 1795193106.9501693,
+    "db_cpu": 35.437279,
+    "db_stamp": 1795193106.213,
+    "api_cpu": 4.031065,
+    "api_stamp": 1795193105.958,
+    "db_memory": 206229504.0,
+    "api_memory": 76595200.0,
+    "connections": 1,
+    "active": 0
+  },
+  {
+    "captured": 1795193108.761223,
+    "db_cpu": 36.055963,
+    "db_stamp": 1795193107.72,
+    "api_cpu": 4.054434,
+    "api_stamp": 1795193107.313,
+    "db_memory": 202674176.0,
+    "api_memory": 76591104.0,
+    "connections": 2,
+    "active": 0
+  },
+  {
+    "captured": 1795193110.4177825,
+    "db_cpu": 36.840452,
+    "db_stamp": 1795193110.27,
+    "api_cpu": 6.14021,
+    "api_stamp": 1795193110.235,
+    "db_memory": 209403904.0,
+    "api_memory": 120156160.0,
+    "connections": 2,
+    "active": 0
+  },
+  {
+    "captured": 1795193112.072787,
+    "db_cpu": 37.133686,
+    "db_stamp": 1795193111.557,
+    "api_cpu": 6.181982,
+    "api_stamp": 1795193111.957,
+    "db_memory": 204546048.0,
+    "api_memory": 115695616.0,
+    "connections": 2,
+    "active": 0
+  },
+  {
+    "captured": 1795193115.239752,
+    "db_cpu": 37.944741,
+    "db_stamp": 1795193114.802,
+    "api_cpu": 6.241178,
+    "api_stamp": 1795193114.841,
+    "db_memory": 205139968.0,
+    "api_memory": 114946048.0,
+    "connections": 2,
+    "active": 0
+  },
+  {
+    "captured": 1795193116.8703535,
+    "db_cpu": 38.247752,
+    "db_stamp": 1795193115.829,
+    "api_cpu": 6.267555,
+    "api_stamp": 1795193116.076,
+    "db_memory": 205127680.0,
+    "api_memory": 114941952.0,
+    "connections": 2,
+    "active": 0
+  },
+  {
+    "captured": 1795193118.5229032,
+    "db_cpu": 38.828503,
+    "db_stamp": 1795193118.349,
+    "api_cpu": 6.308928,
+    "api_stamp": 1795193118.46,
+    "db_memory": 209575936.0,
+    "api_memory": 115200000.0,
+    "connections": 2,
+    "active": 0
+  },
+  {
+    "captured": 1795193120.0904634,
+    "db_cpu": 39.291006,
+    "db_stamp": 1795193120.045,
+    "api_cpu": 6.344651,
+    "api_stamp": 1795193119.579,
+    "db_memory": 205729792.0,
+    "api_memory": 115200000.0,
+    "connections": 2,
+    "active": 0
+  }
+]

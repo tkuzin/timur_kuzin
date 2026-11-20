@@ -1,0 +1,26 @@
+ Container timur-kuzin-dz2-k6-run-dd3924539bf0 Creating 
+ Container timur-kuzin-dz2-k6-run-dd3924539bf0 Created 
+
+     ✓ operator signed in
+     ✓ ticket 2 is closed and has three comments
+     ✓ 50000 tickets across ten categories
+     ✓ closed ticket rejects comment for the expected reason
+
+   ✓ checks.........................: 100.00% 4 out of 4
+     data_received..................: 3.8 kB  1.6 kB/s
+     data_sent......................: 750 B   310 B/s
+     http_req_blocked...............: avg=1.21ms   min=5.87µs   med=16.37µs  max=4.8ms    p(90)=3.37ms   p(95)=4.08ms  
+     http_req_connecting............: avg=239.48µs min=0s       med=0s       max=957.94µs p(90)=670.55µs p(95)=814.25µs
+     http_req_duration..............: avg=602.6ms  min=18.75ms  med=110.09ms max=2.17s    p(90)=1.56s    p(95)=1.86s   
+       { expected_response:true }...: avg=602.6ms  min=18.75ms  med=110.09ms max=2.17s    p(90)=1.56s    p(95)=1.86s   
+     http_req_failed................: 0.00%   0 out of 4
+     http_req_receiving.............: avg=382.15µs min=166.16µs med=414.02µs max=534.4µs  p(90)=527.71µs p(95)=531.06µs
+     http_req_sending...............: avg=138.39µs min=27.04µs  med=60.35µs  max=405.83µs p(90)=303.97µs p(95)=354.9µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=602.08ms min=18.16ms  med=109.63ms max=2.17s    p(90)=1.56s    p(95)=1.86s   
+     http_reqs......................: 4       1.653804/s
+     iteration_duration.............: avg=2.41s    min=2.41s    med=2.41s    max=2.41s    p(90)=2.41s    p(95)=2.41s   
+     iterations.....................: 1       0.413451/s
+     vus............................: 1       min=1      max=1
+     vus_max........................: 1       min=1      max=1
+

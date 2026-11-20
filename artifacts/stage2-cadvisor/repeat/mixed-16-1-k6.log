@@ -1,0 +1,25 @@
+ Container timur-kuzin-dz2-k6-run-981fa09fd2da Creating 
+ Container timur-kuzin-dz2-k6-run-981fa09fd2da Created 
+time="2026-11-20T16:52:55Z" level=error msg="thresholds on metrics 'operation_ms' have been crossed"
+
+     data_received..................: 1.5 MB 48 kB/s
+     data_sent......................: 104 kB 3.4 kB/s
+     http_req_blocked...............: med=9.95µs  p(95)=678.69µs max=3.07ms  
+     http_req_connecting............: med=0s      p(95)=488.32µs max=1.33ms  
+     http_req_duration..............: med=44ms    p(95)=639.97ms max=2.47s   
+       { expected_response:true }...: med=44ms    p(95)=639.97ms max=2.47s   
+     http_req_failed................: 0.00%  0 out of 482
+     http_req_receiving.............: med=652.6µs p(95)=13.02ms  max=139.95ms
+     http_req_sending...............: med=94.44µs p(95)=191.68µs max=1.3ms   
+     http_req_tls_handshaking.......: med=0s      p(95)=0s       max=0s      
+     http_req_waiting...............: med=43.38ms p(95)=638.68ms max=2.47s   
+     http_reqs......................: 482    15.953085/s
+     iteration_duration.............: med=44.91ms p(95)=640.93ms max=2.47s   
+     iterations.....................: 481    15.919988/s
+   ✓ operation_errors...............: 0.00%  0 out of 481
+   ✗ operation_ms...................: med=43.91ms p(95)=640.16ms max=2.47s   
+     operations.....................: 481    15.919988/s
+     vus............................: 0      min=0        max=11
+     vus_max........................: 32     min=32       max=32
+
+

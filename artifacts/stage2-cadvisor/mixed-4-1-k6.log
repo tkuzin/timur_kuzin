@@ -1,0 +1,23 @@
+ Container timur-kuzin-dz2-k6-run-6f2d0b059fc0 Creating 
+ Container timur-kuzin-dz2-k6-run-6f2d0b059fc0 Created 
+
+     data_received..................: 490 kB 16 kB/s
+     data_sent......................: 26 kB  839 B/s
+     http_req_blocked...............: med=746.7µs  p(95)=1.05ms   max=2.7ms   
+     http_req_connecting............: med=540.68µs p(95)=768.99µs max=884.22µs
+     http_req_duration..............: med=38.13ms  p(95)=278.68ms max=2.1s    
+       { expected_response:true }...: med=38.13ms  p(95)=278.68ms max=2.1s    
+     http_req_failed................: 0.00%  0 out of 122
+     http_req_receiving.............: med=585.2µs  p(95)=6.26ms   max=73.53ms 
+     http_req_sending...............: med=172.4µs  p(95)=251.81µs max=897.14µs
+     http_req_tls_handshaking.......: med=0s       p(95)=0s       max=0s      
+     http_req_waiting...............: med=37.5ms   p(95)=271.21ms max=2.09s   
+     http_reqs......................: 122    3.923929/s
+     iteration_duration.............: med=39.35ms  p(95)=281.15ms max=2.1s    
+     iterations.....................: 121    3.891765/s
+   ✓ operation_errors...............: 0.00%  0 out of 121
+   ✓ operation_ms...................: med=37.98ms  p(95)=279.56ms max=2.1s    
+     operations.....................: 121    3.891765/s
+     vus............................: 1      min=0        max=4 
+     vus_max........................: 32     min=32       max=32
+

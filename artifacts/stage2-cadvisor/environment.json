@@ -1,0 +1,9 @@
+{
+  "started": "2026-11-20T16:44:04.429907+00:00",
+  "k6": "k6 v0.55.0 (commit/90bb9415d0, go1.23.3, linux/amd64)",
+  "postgres": "18.4 (Debian 18.4-1.pgdg13+1)",
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "logical_cpus": 12,
+  "memory": "MemTotal:        3658384 kB",
+  "cadvisor": "\"v0.60.5\""
+}

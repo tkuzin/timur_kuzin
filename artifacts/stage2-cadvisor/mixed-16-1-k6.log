@@ -1,0 +1,25 @@
+ Container timur-kuzin-dz2-k6-run-d0ce8815a01f Creating 
+ Container timur-kuzin-dz2-k6-run-d0ce8815a01f Created 
+time="2026-11-20T16:49:10Z" level=error msg="thresholds on metrics 'operation_ms' have been crossed"
+
+     data_received..................: 1.5 MB 48 kB/s
+     data_sent......................: 104 kB 3.4 kB/s
+     http_req_blocked...............: med=9.8µs    p(95)=649.31µs max=4.28ms  
+     http_req_connecting............: med=0s       p(95)=472.9µs  max=877.74µs
+     http_req_duration..............: med=45.05ms  p(95)=658.33ms max=2.63s   
+       { expected_response:true }...: med=45.05ms  p(95)=658.33ms max=2.63s   
+     http_req_failed................: 0.00%  0 out of 482
+     http_req_receiving.............: med=632.05µs p(95)=13.78ms  max=56.51ms 
+     http_req_sending...............: med=91.52µs  p(95)=182.48µs max=370.63µs
+     http_req_tls_handshaking.......: med=0s       p(95)=0s       max=0s      
+     http_req_waiting...............: med=44.36ms  p(95)=652.65ms max=2.63s   
+     http_reqs......................: 482    15.963372/s
+     iteration_duration.............: med=45.58ms  p(95)=658.82ms max=2.63s   
+     iterations.....................: 481    15.930253/s
+   ✓ operation_errors...............: 0.00%  0 out of 481
+   ✗ operation_ms...................: med=45.04ms  p(95)=658.33ms max=2.63s   
+     operations.....................: 481    15.930253/s
+     vus............................: 1      min=1        max=11
+     vus_max........................: 32     min=32       max=32
+
+
