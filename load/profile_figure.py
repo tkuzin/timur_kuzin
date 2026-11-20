@@ -4,12 +4,17 @@ from collections import Counter
 from html import escape
 from PIL import Image,ImageDraw,ImageFont
 import csv
-out=Path('artifacts/stage2')
+import sys
+
+out=Path(sys.argv[1]) if len(sys.argv)>1 else Path('artifacts/stage2')
+def in_summary(frame):
+    path=frame.replace('\\','/')
+    return frame.startswith('summary (') and '/app/main.py:' in '/'+path
 stacks=[(a.split(';'),int(n)) for a,n in (l.rsplit(' ',1) for l in (out/'profile.txt').read_text().splitlines())]
 total=sum(n for _,n in stacks); prefix=Counter(); own=Counter();incl=Counter()
 for frames,n in stacks:
  for j in range(len(frames)):prefix[tuple(frames[:j+1])]+=n
- if any(f.startswith('summary (app') for f in frames):
+ if any(in_summary(f) for f in frames):
   own[frames[-1]]+=n
   for f in set(frames):incl[f]+=n
 with (out/'functions.csv').open('w',encoding='utf-8-sig',newline='') as f:
@@ -29,7 +34,7 @@ draw((),0);(out/'flamegraph.svg').write_text(''.join(svg)+'</svg>',encoding='utf
 counts=Counter()
 for frames,n in stacks:
  for j,f in enumerate(frames):
-  if f.startswith('summary (app'):
+  if in_summary(f):
    seq=tuple(x.split(' (')[0] for x in frames[j:j+5])
    for k in range(1,len(seq)+1):counts[seq[:k]]+=n
    break

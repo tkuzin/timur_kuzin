@@ -1,0 +1,49 @@
+name: timur-kuzin-dz2
+services:
+  db:
+    image: postgres:18.4
+    environment:
+      POSTGRES_PASSWORD: stage2-local
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres && test $$(ps -o comm= -p 1) = postgres"]
+      interval: 1s
+      timeout: 3s
+      retries: 40
+    volumes:
+      - data:/var/lib/postgresql
+  api:
+    cap_add: [SYS_PTRACE]
+    build:
+      context: ..
+      dockerfile: load/cadvisor.Dockerfile
+    command: ["sh", "-c", "exec python -m uvicorn app.main:app --host 0.0.0.0 --port 8082 --workers $$API_WORKERS"]
+    environment:
+      API_WORKERS: "${API_WORKERS:-1}"
+      DATABASE_URL: "postgresql+psycopg://postgres:stage2-local@db/${TRIAL_DB:-timur_kuzin}"
+      SESSION_SECRET: stage2-isolated-benchmark-session
+      DEMO_PASSWORD: timur-demo-2026
+    depends_on:
+      db:
+        condition: service_healthy
+  cadvisor:
+    image: ghcr.io/google/cadvisor:v0.60.5
+    privileged: true
+    ports: ["127.0.0.1:28180:8080"]
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+    command: ["--docker_only=true", "--housekeeping_interval=1s", "--allow_dynamic_housekeeping=false"]
+  k6:
+    image: grafana/k6:${K6_IMAGE_TAG:-0.55.0}
+    profiles: [load]
+    user: "${RUN_UID:-1000}:${RUN_GID:-1000}"
+    volumes:
+      - .:/test:ro
+      - ../.local/cadvisor-raw:/results
+    environment:
+      URL: http://api:8082
+      K6_NO_USAGE_REPORT: "true"
+volumes:
+  data:

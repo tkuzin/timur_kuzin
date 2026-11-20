@@ -1,0 +1,12 @@
+**
+!requirements.lock.txt
+!app/
+!app/**
+!scripts/
+!scripts/__init__.py
+!scripts/init_db.py
+!scripts/seed.py
+!load/
+!load/cadvisor.Dockerfile
+**/__pycache__
+**/*.pyc

@@ -14,3 +14,24 @@ k6 run load/test.js
 Для повторения четырёх контрольных ступеней выполните `.\.venv\Scripts\python.exe -m load.repeat`. Исходная серия останется в `artifacts/stage2/`, новые журналы и CSV — в `artifacts/stage2/repeat/`. Исходный и контрольный прогоны используют тот же `test.js`.
 
 Полный флеймграф: откройте `artifacts/stage2/flamegraph.svg` в браузере и наведите указатель на полосу. В `functions.csv` self — последний кадр стека; inclusive учитывает присутствие кадра в цепочке. Знаменатель долей — все 986 снимков, отбор функций — внутри обработчика summary.
+
+## Стенд с cAdvisor
+
+В Ubuntu или WSL запустите из корня репозитория:
+
+```bash
+docker compose -f load/cadvisor.compose.yml build api
+python3 -u -m load.cadvisor_run
+```
+
+Это отдельный Compose-проект с PostgreSQL 18.4, Python 3.14.1 и cAdvisor 0.60.5.
+Тест создаёт рабочий эталон и отдельную копию базы для каждой ступени.
+На этом стенде cAdvisor отдаёт метрики через `http://127.0.0.1:28180` в Ubuntu.
+Счётчики CPU и рабочую память считывает наблюдатель, число соединений берётся
+из `pg_stat_activity`. Результаты лежат в `artifacts/stage2-cadvisor/`:
+`*-k6.log` — штатный вывод k6, `*-resources.csv` — временные ряды,
+`*-cadvisor.json` — исходные счётчики, `profile.txt` — стеки py-spy.
+Сырые события k6 находятся в `.local/cadvisor-raw/`.
+
+После испытания контейнеры мониторинга и БД можно остановить командой
+`docker compose -f load/cadvisor.compose.yml stop`.
