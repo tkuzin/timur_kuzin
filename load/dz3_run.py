@@ -157,19 +157,28 @@ def compare_notification(database):
     write('notification-time.json', results)
 
 
-def experiment(build_images):
+def experiment(build_images, after_only=False):
     if build_images:
         build()
     compose('up', '-d', '--wait', 'db', 'cadvisor')
     before = 'dz3_before_' + uuid.uuid4().hex[:8]
     after = before.replace('before', 'after')
     timing = before.replace('before', 'time')
+    if after_only:
+        expected = ['summary-probe.json', 'before-pytest.log', 'before-explain.txt', 'sql-explain.txt']
+        expected.extend(f'before/{mode}-{rate}-1.json'
+                        for mode, rates in [('mixed', (1, 2, 4, 8, 16)), ('heavy', (1, 2, 4))]
+                        for rate in rates)
+        if missing := [name for name in expected if not (OUT / name).is_file()]:
+            raise RuntimeError(f'Cannot resume without the baseline files: {missing}')
+    databases = (after, timing) if after_only else (before, after, timing)
     try:
-        for database in (before, after, timing):
+        for database in databases:
             initialize(database)
-        contract(before, 'before', OLD_IMAGE, 'off')
-        measure_sql(before)
-        benchmark(before, 'before', OLD_IMAGE)
+        if not after_only:
+            contract(before, 'before', OLD_IMAGE, 'off')
+            measure_sql(before)
+            benchmark(before, 'before', OLD_IMAGE)
         compose('up', '-d', '--wait', 'broker')
         contract(after, 'after', NEW_IMAGE, 'queue')
         compare_notification(timing)
@@ -182,7 +191,7 @@ def experiment(build_images):
         print('ДЗ 3: результаты записаны в artifacts/stage3')
     finally:
         compose('stop', 'api', 'relay', 'worker', check=False)
-        for database in (before, after, timing):
+        for database in databases:
             sql(f'DROP DATABASE IF EXISTS {database} WITH (FORCE)')
 
 
@@ -207,7 +216,7 @@ def demo(resume):
         original_time = sql(f'SELECT created_at FROM timur_kuzin.ticket_notifications WHERE ticket_id={ticket}', database)
         compose('exec', '-T', 'worker', 'python', '-m', 'app.notification_worker', 'replay', str(ticket), env=options)
         for _ in range(60):
-            queues = output('exec', '-T', 'broker', 'rabbitmqctl', '-q', 'list_queues',
+            queues = output('exec', '-T', '--user', 'rabbitmq', 'broker', 'rabbitmqctl', '-q', 'list_queues',
                             'name', 'messages', 'messages_unacknowledged', env=options)
             row = next((line.split() for line in queues.splitlines() if line.startswith(queue + '\t')), [])
             if row[1:] == ['0', '0']:
@@ -230,7 +239,7 @@ def demo(resume):
     queue = options['TICKET_QUEUE']
     ready = False
     for _ in range(60):
-        queues = output('exec', '-T', 'broker', 'rabbitmqctl', '-q', 'list_queues',
+        queues = output('exec', '-T', '--user', 'rabbitmq', 'broker', 'rabbitmqctl', '-q', 'list_queues',
                         'name', 'messages_ready', 'consumers', env=options)
         row = next((line.split() for line in queues.splitlines() if line.startswith(queue + '\t')), [])
         if row[1:] == ['1', '0']:
@@ -246,13 +255,13 @@ def demo(resume):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['experiment', 'demo', 'resume'])
+    parser.add_argument('action', choices=['experiment', 'after-only', 'demo', 'resume'])
     parser.add_argument('--skip-build', action='store_true')
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     monitor.WORK.mkdir(parents=True, exist_ok=True)
     os.environ.update(RUN_UID=str(os.getuid()), RUN_GID=str(os.getgid()))
-    if args.action == 'experiment':
-        experiment(not args.skip_build)
+    if args.action in ('experiment', 'after-only'):
+        experiment(args.action == 'experiment' and not args.skip_build, args.action == 'after-only')
     else:
         demo(args.action == 'resume')

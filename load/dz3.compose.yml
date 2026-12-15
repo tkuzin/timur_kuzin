@@ -20,12 +20,16 @@ services:
     ports: !override ["127.0.0.1:28380:8080"]
   broker:
     image: rabbitmq:4.1-management
+    hostname: dz3-broker
     environment:
       RABBITMQ_DEFAULT_USER: timur_kuzin
       RABBITMQ_DEFAULT_PASS: dz3-local
     ports: ["127.0.0.1:28372:15672"]
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
     healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      test: ["CMD", "gosu", "rabbitmq", "sh", "-ec", "test -r /var/lib/rabbitmq/.erlang.cookie && exec rabbitmq-diagnostics -q check_running"]
+      start_period: 12s
       interval: 2s
       timeout: 5s
       retries: 45
@@ -35,3 +39,5 @@ services:
   worker:
     <<: *notification
     command: ["python", "-m", "app.notification_worker", "worker"]
+volumes:
+  rabbit-data:
