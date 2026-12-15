@@ -1,0 +1,3 @@
+timur_kuzin | GET /api/summary | SQL queries: 2
+SELECT timur_kuzin.users.id, timur_kuzin.users.username, timur_kuzin.users.password_hash, timur_kuzin.users.is_staff
+WITH first_replies AS (

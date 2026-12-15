@@ -1,0 +1,17 @@
+api-1  | INFO:sqlalchemy.engine.Engine:ROLLBACK
+api-1  | INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+api-1  | INFO:sqlalchemy.engine.Engine:SELECT timur_kuzin.users.id, timur_kuzin.users.username, timur_kuzin.users.password_hash, timur_kuzin.users.is_staff 
+api-1  | FROM timur_kuzin.users 
+api-1  | WHERE timur_kuzin.users.id = %(pk_1)s::INTEGER
+api-1  | INFO:sqlalchemy.engine.Engine:[generated in 0.00087s] {'pk_1': 1}
+api-1  | INFO:sqlalchemy.engine.Engine:SELECT timur_kuzin.categories.id, timur_kuzin.categories.name, timur_kuzin.categories.sla_minutes 
+api-1  | FROM timur_kuzin.categories ORDER BY timur_kuzin.categories.id
+api-1  | INFO:sqlalchemy.engine.Engine:[generated in 0.00040s] {}
+api-1  | INFO:sqlalchemy.engine.Engine:SELECT timur_kuzin.tickets.id, timur_kuzin.tickets.user_id, timur_kuzin.tickets.category_id, timur_kuzin.tickets.title, timur_kuzin.tickets.body, timur_kuzin.tickets.status, timur_kuzin.tickets.created_at 
+api-1  | FROM timur_kuzin.tickets
+api-1  | INFO:sqlalchemy.engine.Engine:[generated in 0.00043s] {}
+api-1  | INFO:sqlalchemy.engine.Engine:SELECT timur_kuzin.comments.ticket_id, min(timur_kuzin.comments.created_at) AS min_1 
+api-1  | FROM timur_kuzin.comments JOIN timur_kuzin.users ON timur_kuzin.users.id = timur_kuzin.comments.user_id 
+api-1  | WHERE timur_kuzin.users.is_staff IS true GROUP BY timur_kuzin.comments.ticket_id
+api-1  | INFO:sqlalchemy.engine.Engine:[generated in 0.00066s] {}
+api-1  | INFO:     172.23.0.5:54794 - "GET /api/summary HTTP/1.1" 200 OK

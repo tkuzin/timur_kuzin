@@ -1,0 +1,23 @@
+ Container timur-kuzin-dz3-k6-run-9f0797083567 Creating 
+ Container timur-kuzin-dz3-k6-run-9f0797083567 Created 
+
+     data_received..................: 888 kB 30 kB/s
+     data_sent......................: 52 kB  1.7 kB/s
+     http_req_blocked...............: med=10.9µs   p(95)=933.57µs max=2.45ms  
+     http_req_connecting............: med=0s       p(95)=656.54µs max=980.98µs
+     http_req_duration..............: med=43.53ms  p(95)=445.97ms max=2.36s   
+       { expected_response:true }...: med=43.53ms  p(95)=445.97ms max=2.36s   
+     http_req_failed................: 0.00%  0 out of 241
+     http_req_receiving.............: med=593.14µs p(95)=6.62ms   max=21.16ms 
+     http_req_sending...............: med=104.68µs p(95)=256.65µs max=550.85µs
+     http_req_tls_handshaking.......: med=0s       p(95)=0s       max=0s      
+     http_req_waiting...............: med=43.06ms  p(95)=434.43ms max=2.36s   
+     http_reqs......................: 241    7.990459/s
+     iteration_duration.............: med=44.31ms  p(95)=446.96ms max=2.36s   
+     iterations.....................: 240    7.957304/s
+   ✓ operation_errors...............: 0.00%  0 out of 240
+   ✓ operation_ms...................: med=43.51ms  p(95)=446.13ms max=2.36s   
+     operations.....................: 240    7.957304/s
+     vus............................: 0      min=0        max=5 
+     vus_max........................: 32     min=32       max=32
+

@@ -1,0 +1,7 @@
+timur_kuzin | GET /api/summary
+Seq Scan on tickets  (cost=0.00..3132.00 rows=50000 width=379) (actual time=0.014..7.622 rows=50000.00 loops=1)
+  Buffers: shared hit=2632
+Planning:
+  Buffers: shared hit=69
+Planning Time: 0.391 ms
+Execution Time: 11.008 ms

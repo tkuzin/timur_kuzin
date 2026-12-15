@@ -1,0 +1,212 @@
+{
+  "before": {
+    "prefix": "timur_kuzin",
+    "input": "GET /api/summary",
+    "ms": 1822.5530020008591,
+    "queries": 4,
+    "sql_ms": 317.271,
+    "result": {
+      "as_of": "2026-12-15T11:19:52.867763+00:00",
+      "total": 50000,
+      "open": 33333,
+      "breached": 20000,
+      "categories": [
+        {
+          "category_id": 1,
+          "name": "Учётные записи",
+          "sla_minutes": 30,
+          "total": 5000,
+          "open": 3333,
+          "breached": 0,
+          "breached_share": 0.0
+        },
+        {
+          "category_id": 2,
+          "name": "Сеть и интернет",
+          "sla_minutes": 60,
+          "total": 5000,
+          "open": 3333,
+          "breached": 2500,
+          "breached_share": 0.5
+        },
+        {
+          "category_id": 3,
+          "name": "Рабочие места",
+          "sla_minutes": 120,
+          "total": 5000,
+          "open": 3334,
+          "breached": 0,
+          "breached_share": 0.0
+        },
+        {
+          "category_id": 4,
+          "name": "Программное обеспечение",
+          "sla_minutes": 240,
+          "total": 5000,
+          "open": 3333,
+          "breached": 2500,
+          "breached_share": 0.5
+        },
+        {
+          "category_id": 5,
+          "name": "Почта",
+          "sla_minutes": 480,
+          "total": 5000,
+          "open": 3333,
+          "breached": 5000,
+          "breached_share": 1.0
+        },
+        {
+          "category_id": 6,
+          "name": "Доступ к ресурсам",
+          "sla_minutes": 30,
+          "total": 5000,
+          "open": 3334,
+          "breached": 2500,
+          "breached_share": 0.5
+        },
+        {
+          "category_id": 7,
+          "name": "Печать",
+          "sla_minutes": 60,
+          "total": 5000,
+          "open": 3333,
+          "breached": 0,
+          "breached_share": 0.0
+        },
+        {
+          "category_id": 8,
+          "name": "Телефония",
+          "sla_minutes": 120,
+          "total": 5000,
+          "open": 3333,
+          "breached": 2500,
+          "breached_share": 0.5
+        },
+        {
+          "category_id": 9,
+          "name": "Видеосвязь",
+          "sla_minutes": 240,
+          "total": 5000,
+          "open": 3334,
+          "breached": 0,
+          "breached_share": 0.0
+        },
+        {
+          "category_id": 10,
+          "name": "Прочее",
+          "sla_minutes": 480,
+          "total": 5000,
+          "open": 3333,
+          "breached": 5000,
+          "breached_share": 1.0
+        }
+      ]
+    }
+  },
+  "sql": {
+    "prefix": "timur_kuzin",
+    "input": "GET /api/summary",
+    "ms": 163.67960299976403,
+    "queries": 2,
+    "sql_ms": 149.138,
+    "result": {
+      "as_of": "2026-12-15T11:20:04.532235+00:00",
+      "total": 50000,
+      "open": 33333,
+      "breached": 20000,
+      "categories": [
+        {
+          "category_id": 1,
+          "name": "Учётные записи",
+          "sla_minutes": 30,
+          "total": 5000,
+          "open": 3333,
+          "breached": 0,
+          "breached_share": 0.0
+        },
+        {
+          "category_id": 2,
+          "name": "Сеть и интернет",
+          "sla_minutes": 60,
+          "total": 5000,
+          "open": 3333,
+          "breached": 2500,
+          "breached_share": 0.5
+        },
+        {
+          "category_id": 3,
+          "name": "Рабочие места",
+          "sla_minutes": 120,
+          "total": 5000,
+          "open": 3334,
+          "breached": 0,
+          "breached_share": 0.0
+        },
+        {
+          "category_id": 4,
+          "name": "Программное обеспечение",
+          "sla_minutes": 240,
+          "total": 5000,
+          "open": 3333,
+          "breached": 2500,
+          "breached_share": 0.5
+        },
+        {
+          "category_id": 5,
+          "name": "Почта",
+          "sla_minutes": 480,
+          "total": 5000,
+          "open": 3333,
+          "breached": 5000,
+          "breached_share": 1.0
+        },
+        {
+          "category_id": 6,
+          "name": "Доступ к ресурсам",
+          "sla_minutes": 30,
+          "total": 5000,
+          "open": 3334,
+          "breached": 2500,
+          "breached_share": 0.5
+        },
+        {
+          "category_id": 7,
+          "name": "Печать",
+          "sla_minutes": 60,
+          "total": 5000,
+          "open": 3333,
+          "breached": 0,
+          "breached_share": 0.0
+        },
+        {
+          "category_id": 8,
+          "name": "Телефония",
+          "sla_minutes": 120,
+          "total": 5000,
+          "open": 3333,
+          "breached": 2500,
+          "breached_share": 0.5
+        },
+        {
+          "category_id": 9,
+          "name": "Видеосвязь",
+          "sla_minutes": 240,
+          "total": 5000,
+          "open": 3334,
+          "breached": 0,
+          "breached_share": 0.0
+        },
+        {
+          "category_id": 10,
+          "name": "Прочее",
+          "sla_minutes": 480,
+          "total": 5000,
+          "open": 3333,
+          "breached": 5000,
+          "breached_share": 1.0
+        }
+      ]
+    }
+  }
+}

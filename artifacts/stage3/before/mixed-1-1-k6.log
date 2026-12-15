@@ -1,0 +1,23 @@
+ Container timur-kuzin-dz3-k6-run-f4fa5aa94f1e Creating 
+ Container timur-kuzin-dz3-k6-run-f4fa5aa94f1e Created 
+
+     data_received..................: 133 kB 4.4 kB/s
+     data_sent......................: 6.9 kB 228 B/s
+     http_req_blocked...............: med=1.22ms   p(95)=4.23ms   max=4.36ms  
+     http_req_connecting............: med=1.01ms   p(95)=2.46ms   max=4.12ms  
+     http_req_duration..............: med=49.97ms  p(95)=366.53ms max=2.88s   
+       { expected_response:true }...: med=49.97ms  p(95)=366.53ms max=2.88s   
+     http_req_failed................: 0.00%  0 out of 32
+     http_req_receiving.............: med=675.55µs p(95)=1.18ms   max=5.91ms  
+     http_req_sending...............: med=204.97µs p(95)=317.39µs max=365.85µs
+     http_req_tls_handshaking.......: med=0s       p(95)=0s       max=0s      
+     http_req_waiting...............: med=49.18ms  p(95)=363.26ms max=2.88s   
+     http_reqs......................: 32     1.058502/s
+     iteration_duration.............: med=50.68ms  p(95)=384.08ms max=2.89s   
+     iterations.....................: 31     1.025424/s
+   ✓ operation_errors...............: 0.00%  0 out of 31
+   ✓ operation_ms...................: med=48.88ms  p(95)=381.69ms max=2.88s   
+     operations.....................: 31     1.025424/s
+     vus............................: 0      min=0       max=1 
+     vus_max........................: 32     min=32      max=32
+

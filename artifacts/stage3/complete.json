@@ -1,0 +1,8 @@
+{
+  "baseline": "d669ab30dd28bdcd53ca2c5c4fba8fa93d8ad5a0",
+  "stage_seconds": 30,
+  "cpu_count": 12,
+  "memory": "MemTotal:        3658388 kB",
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "postgres": "18.4 (Debian 18.4-1.pgdg13+1)"
+}

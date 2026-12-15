@@ -1,0 +1,10 @@
+{
+  "database": "dz3_demo_6bfec015",
+  "ticket_id": 50001,
+  "queue": "timur_kuzin.dz3_demo_6bfec015",
+  "ready_before": 1,
+  "consumers_before": 0,
+  "ready_after": 0,
+  "notifications_after_replay": 1,
+  "replay_preserved_original": true
+}

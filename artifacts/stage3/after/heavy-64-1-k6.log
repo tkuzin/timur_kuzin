@@ -1,0 +1,25 @@
+ Container timur-kuzin-dz3-k6-run-aad5dbb876d0 Creating 
+ Container timur-kuzin-dz3-k6-run-aad5dbb876d0 Created 
+time="2026-12-15T12:14:02Z" level=warning msg="Insufficient VUs, reached 4 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=load
+
+     data_received..................: 889 kB 29 kB/s
+     data_sent......................: 105 kB 3.4 kB/s
+     dropped_iterations.............: 1372   45.209649/s
+     http_req_blocked...............: med=10.49µs  p(95)=16.1µs   max=4.88ms  
+     http_req_connecting............: med=0s       p(95)=0s       max=611.7µs 
+     http_req_duration..............: med=200.68ms p(95)=274.45ms max=480.44ms
+       { expected_response:true }...: med=200.68ms p(95)=274.45ms max=480.44ms
+     http_req_failed................: 0.00%  0 out of 550
+     http_req_receiving.............: med=536.9µs  p(95)=1.54ms   max=6.52ms  
+     http_req_sending...............: med=91.7µs   p(95)=155.25µs max=5ms     
+     http_req_tls_handshaking.......: med=0s       p(95)=0s       max=0s      
+     http_req_waiting...............: med=200ms    p(95)=273.48ms max=479.5ms 
+     http_reqs......................: 550    18.123401/s
+     iteration_duration.............: med=201.28ms p(95)=275.06ms max=481.02ms
+     iterations.....................: 549    18.09045/s
+   ✓ operation_errors...............: 0.00%  0 out of 549
+   ✓ operation_ms...................: med=200.72ms p(95)=274.46ms max=480.44ms
+     operations.....................: 549    18.09045/s
+     vus............................: 4      min=2        max=4
+     vus_max........................: 4      min=4        max=4
+

@@ -1,0 +1,28 @@
+api-1  | INFO:sqlalchemy.engine.Engine:ROLLBACK
+api-1  | INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+api-1  | INFO:sqlalchemy.engine.Engine:SELECT timur_kuzin.users.id, timur_kuzin.users.username, timur_kuzin.users.password_hash, timur_kuzin.users.is_staff 
+api-1  | FROM timur_kuzin.users 
+api-1  | WHERE timur_kuzin.users.id = %(pk_1)s::INTEGER
+api-1  | INFO:sqlalchemy.engine.Engine:[generated in 0.00041s] {'pk_1': 1}
+api-1  | INFO:sqlalchemy.engine.Engine:
+api-1  | WITH first_replies AS (
+api-1  |     SELECT c.ticket_id, min(c.created_at) AS replied_at
+api-1  |     FROM timur_kuzin.comments AS c
+api-1  |     JOIN timur_kuzin.users AS u ON u.id = c.user_id AND u.is_staff
+api-1  |     GROUP BY c.ticket_id
+api-1  | )
+api-1  | SELECT c.id AS category_id, c.name, c.sla_minutes,
+api-1  |        count(t.id) AS total,
+api-1  |        count(t.id) FILTER (WHERE t.status <> 'closed') AS open,
+api-1  |        count(t.id) FILTER (
+api-1  |            WHERE coalesce(f.replied_at, CAST(%(as_of)s AS timestamptz)) - t.created_at
+api-1  |                  > make_interval(mins => c.sla_minutes)
+api-1  |        ) AS breached
+api-1  | FROM timur_kuzin.categories AS c
+api-1  | LEFT JOIN timur_kuzin.tickets AS t ON t.category_id = c.id
+api-1  | LEFT JOIN first_replies AS f ON f.ticket_id = t.id
+api-1  | GROUP BY c.id, c.name, c.sla_minutes
+api-1  | ORDER BY c.id
+api-1  | 
+api-1  | INFO:sqlalchemy.engine.Engine:[generated in 0.00033s] {'as_of': datetime.datetime(2026, 12, 15, 11, 20, 4, 532235, tzinfo=datetime.timezone.utc)}
+api-1  | INFO:     172.23.0.5:50970 - "GET /api/summary HTTP/1.1" 200 OK

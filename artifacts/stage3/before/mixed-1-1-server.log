@@ -1,0 +1,37 @@
+api-1  | INFO:     Started server process [1]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8082 (Press CTRL+C to quit)
+api-1  | INFO:     127.0.0.1:42050 - "GET /api/me HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     172.23.0.5:57940 - "POST /api/login HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:57944 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:57950 - "GET /api/tickets/72 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:51336 - "POST /api/tickets HTTP/1.1" 201 Created
+api-1  | INFO:     172.23.0.5:51346 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:51354 - "GET /api/tickets/285 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:51368 - "POST /api/tickets/356/comments HTTP/1.1" 409 Conflict
+api-1  | INFO:     172.23.0.5:51384 - "GET /api/tickets?status=new&category_id=1 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:51396 - "GET /api/tickets/498 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:51400 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:51414 - "GET /api/tickets/640 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:51416 - "GET /api/categories HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:51428 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:44212 - "GET /api/tickets/853 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:44226 - "PATCH /api/tickets/42/status HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:44234 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:44250 - "GET /api/tickets/1066 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:44268 - "GET /api/tickets?status=new&category_id=1 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:44282 - "GET /api/me HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:44266 - "GET /api/summary HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:44286 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:44300 - "GET /api/tickets/1421 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:44314 - "POST /api/tickets HTTP/1.1" 201 Created
+api-1  | INFO:     172.23.0.5:54166 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:54176 - "GET /api/tickets/1634 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:54188 - "POST /api/tickets/1705/comments HTTP/1.1" 201 Created
+api-1  | INFO:     172.23.0.5:54192 - "GET /api/tickets?status=new&category_id=1 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:54206 - "GET /api/tickets/1847 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:54210 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:54226 - "GET /api/tickets/1989 HTTP/1.1" 200 OK
+api-1  | INFO:     172.23.0.5:54232 - "POST /api/tickets HTTP/1.1" 201 Created
+api-1  | INFO:     172.23.0.5:54240 - "GET /api/tickets?page=1&size=20 HTTP/1.1" 200 OK

@@ -1,0 +1,5 @@
+timur_kuzin | GET /api/summary | SQL queries: 4
+SELECT timur_kuzin.users.id, timur_kuzin.users.username, timur_kuzin.users.password_hash, timur_kuzin.users.is_staff
+SELECT timur_kuzin.categories.id, timur_kuzin.categories.name, timur_kuzin.categories.sla_minutes
+SELECT timur_kuzin.tickets.id, timur_kuzin.tickets.user_id, timur_kuzin.tickets.category_id, timur_kuzin.tickets.title, timur_kuzin.tickets.body, timur_kuzin.tickets.status, timur_kuzin.tickets.created_at
+SELECT timur_kuzin.comments.ticket_id, min(timur_kuzin.comments.created_at) AS min_1
