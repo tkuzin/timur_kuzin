@@ -8,5 +8,8 @@
 !scripts/seed.py
 !load/
 !load/cadvisor.Dockerfile
+!load/dz3.Dockerfile
+!tests/
+!tests/**
 **/__pycache__
 **/*.pyc

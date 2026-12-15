@@ -129,17 +129,21 @@ def parse_k6(raw, log):
     return samples, summary
 
 
-def collect_step(out, reference, mode, rate, workers=1, profile=False):
+def collect_step(out, reference, mode, rate, workers=1, profile=False, background=()):
     out.mkdir(parents=True, exist_ok=True)
     trial = reference + "_trial"
     tag = f"{mode}-{rate}-{workers}" + ("-profile" if profile else "")
     print(f"Starting {out.name}/{tag}", flush=True)
     sql(f"CREATE DATABASE {trial} TEMPLATE {reference}")
     env = env_for(trial, workers)
+    if background:
+        env["TICKET_QUEUE"] = trial + "_" + tag
     rows, raw_readings = [], []
     k6 = profiler = None
     try:
         start_api(env)
+        if background:
+            compose("up", "-d", "--no-deps", "--force-recreate", *background, env=env)
         api, db = container("api"), container("db")
         previous = wait_for_observer(api, db)
         time.sleep(2)
@@ -197,6 +201,8 @@ def collect_step(out, reference, mode, rate, workers=1, profile=False):
         with (out / (tag + "-server.log")).open("w", encoding="utf8") as log:
             compose("logs", "--no-color", "api", env=env, stdout=log, stderr=subprocess.STDOUT, check=False)
         compose("stop", "api", env=env)
+        if background:
+            compose("stop", *background, env=env)
         sql(f"DROP DATABASE {trial} WITH (FORCE)")
 
 

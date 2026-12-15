@@ -13,9 +13,11 @@ from sqlalchemy.orm import Session as DbSession
 from starlette.middleware.sessions import SessionMiddleware
 
 from .db import get_db, sql_metrics
-from .models import Category, Comment, Ticket, User
+from .models import Category, Comment, Ticket, TicketNotification, TicketOutbox, User
+from .notifications import acknowledge_ticket
 from .rules import can_transition, reaction_minutes, sla_breached
 from .security import verify_password
+from .summary_sql import summary_rows
 
 app = FastAPI(title='timur_kuzin — служба поддержки', version='1.0.0')
 app.add_middleware(SessionMiddleware, secret_key=os.environ['SESSION_SECRET'], same_site='strict', max_age=28800)
@@ -139,9 +141,25 @@ def create_ticket(data: NewTicket, db: DbSession = Depends(get_db), user=Depends
         raise HTTPException(404, 'Категория не найдена')
     ticket = Ticket(**data.model_dump(), user_id=user.id, status='new', created_at=datetime.now(timezone.utc))
     db.add(ticket)
+    mode = os.getenv('TICKET_NOTIFICATION_MODE', 'sync')
+    if mode != 'off':
+        db.flush()
+        if mode == 'queue':
+            db.add(TicketOutbox(ticket_id=ticket.id))
+        else:
+            acknowledge_ticket(db, ticket.id)
     db.commit()
     db.refresh(ticket)
     return ticket_dict(ticket)
+
+
+@app.get('/api/tickets/{ticket_id}/notification')
+def ticket_notification(ticket_id: int, db: DbSession = Depends(get_db), user=Depends(current_user)):
+    accessible_ticket(db, ticket_id, user)
+    item = db.get(TicketNotification, ticket_id)
+    if item is None:
+        return {'notification': None}
+    return {'notification': {'ticket_id': item.ticket_id, 'message': item.message, 'created_at': item.created_at}}
 
 
 @app.get('/api/tickets/{ticket_id}')
@@ -184,20 +202,9 @@ def add_comment(ticket_id: int, data: NewComment, db: DbSession = Depends(get_db
 @app.get('/api/summary')
 def summary(db: DbSession = Depends(get_db), user=Depends(require_staff)):
     now = datetime.now(timezone.utc)
-    cats = list(db.scalars(select(Category).order_by(Category.id)))
-    tickets = list(db.scalars(select(Ticket)))
-    first_replies = dict(db.execute(select(Comment.ticket_id, func.min(Comment.created_at)).join(User, User.id == Comment.user_id).where(User.is_staff.is_(True)).group_by(Comment.ticket_id)).all())
-    result = {c.id: {'category_id': c.id, 'name': c.name, 'sla_minutes': c.sla_minutes, 'total': 0, 'open': 0, 'breached': 0} for c in cats}
-    for ticket in tickets:
-        row = result[ticket.category_id]
-        row['total'] += 1
-        if ticket.status != 'closed':
-            row['open'] += 1
-        row['breached'] += int(sla_breached(ticket.created_at, first_replies.get(ticket.id), row['sla_minutes'], now))
-    for row in result.values():
-        row['breached_share'] = row['breached'] / row['total'] if row['total'] else 0
-    return {'as_of': now, 'total': len(tickets), 'open': sum(r['open'] for r in result.values()),
-            'breached': sum(r['breached'] for r in result.values()), 'categories': list(result.values())}
+    rows = summary_rows(db, now)
+    return {'as_of': now, **{key: sum(row[key] for row in rows) for key in ('total', 'open', 'breached')},
+            'categories': rows}
 
 
 @app.get('/', response_class=HTMLResponse, include_in_schema=False)

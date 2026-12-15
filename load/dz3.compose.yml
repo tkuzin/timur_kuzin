@@ -1,0 +1,37 @@
+name: timur-kuzin-dz3
+x-notification: &notification
+  image: timur-kuzin-dz3-final:local
+  environment:
+    DATABASE_URL: "postgresql+psycopg://postgres:stage2-local@db/${TRIAL_DB:-timur_kuzin}"
+    AMQP_URL: amqp://timur_kuzin:dz3-local@broker:5672/
+    TICKET_QUEUE: "${TICKET_QUEUE:-timur_kuzin.ticket.created}"
+  profiles: [queue]
+services:
+  api:
+    image: "${DZ3_IMAGE:-timur-kuzin-dz3-final:local}"
+    ports: ["127.0.0.1:28382:8082"]
+    environment:
+      TICKET_NOTIFICATION_MODE: "${TICKET_NOTIFICATION_MODE:-queue}"
+      DZ3_LOG_SQL: "${DZ3_LOG_SQL:-0}"
+    volumes:
+      - ./dz3_api.py:/bench-api.py:ro
+    command: ["python", "/bench-api.py"]
+  cadvisor:
+    ports: !override ["127.0.0.1:28380:8080"]
+  broker:
+    image: rabbitmq:4.1-management
+    environment:
+      RABBITMQ_DEFAULT_USER: timur_kuzin
+      RABBITMQ_DEFAULT_PASS: dz3-local
+    ports: ["127.0.0.1:28372:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 2s
+      timeout: 5s
+      retries: 45
+  relay:
+    <<: *notification
+    command: ["python", "-m", "app.notification_worker", "relay"]
+  worker:
+    <<: *notification
+    command: ["python", "-m", "app.notification_worker", "worker"]

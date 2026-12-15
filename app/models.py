@@ -43,3 +43,17 @@ class Comment(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey(f'{SCHEMA}.users.id'))
     body: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class TicketNotification(Base):
+    __tablename__ = 'ticket_notifications'
+    __table_args__ = {'schema': SCHEMA}
+    ticket_id: Mapped[int] = mapped_column(ForeignKey(f'{SCHEMA}.tickets.id', ondelete='CASCADE'), primary_key=True)
+    message: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class TicketOutbox(Base):
+    __tablename__ = 'ticket_outbox'
+    __table_args__ = {'schema': SCHEMA}
+    ticket_id: Mapped[int] = mapped_column(ForeignKey(f'{SCHEMA}.tickets.id', ondelete='CASCADE'), primary_key=True)

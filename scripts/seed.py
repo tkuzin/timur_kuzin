@@ -19,7 +19,11 @@ def seed(size):
     base = datetime(2026, 9, 1, tzinfo=timezone.utc)
     digest = hashlib.sha256()
     with engine.begin() as conn:
-        conn.execute(text(f'TRUNCATE {SCHEMA}.comments, {SCHEMA}.tickets, {SCHEMA}.categories, {SCHEMA}.users RESTART IDENTITY'))
+        from sqlalchemy import inspect
+        optional = [f'{SCHEMA}.{name}' for name in ('ticket_outbox', 'ticket_notifications')
+                    if inspect(conn).has_table(name, schema=SCHEMA)]
+        tables = optional + [f'{SCHEMA}.{name}' for name in ('comments', 'tickets', 'categories', 'users')]
+        conn.execute(text(f'TRUNCATE {", ".join(tables)} RESTART IDENTITY'))
         def batch(model, data):
             for offset in range(0, len(data), 2000):
                 part = data[offset:offset + 2000]
